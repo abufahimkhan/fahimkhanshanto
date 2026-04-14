@@ -7,14 +7,15 @@ import meImage from '@/components/assets/me.jpg';
 
 const About = () => {
   return (
-    <section id="about" className="py-24 relative overflow-hidden">
-      <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-[1fr_1.5fr] gap-16 items-start">
+    <section id="about" className="pt-8 pb-16 sm:py-24 relative overflow-hidden">
+      <div className="container mx-auto px-5 sm:px-6">
+        <div className="grid lg:grid-cols-[1fr_1.5fr] gap-10 sm:gap-16 items-start">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative aspect-square rounded-[40px] overflow-hidden border border-white/10"
+            className="relative w-full max-w-xs sm:max-w-sm mx-auto lg:mx-0 rounded-[40px] overflow-hidden border border-white/10"
+            style={{ aspectRatio: '1 / 1' }}
           >
             <div className="absolute inset-0 bg-gradient-to-tr from-accent/20 to-transparent z-10" />
             <Image
@@ -30,8 +31,8 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-6xl font-display font-bold mb-8">ABOUT ME</h2>
-            <div className="space-y-6 text-xl text-white/70 font-light leading-relaxed">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold mb-6 sm:mb-8">ABOUT ME</h2>
+            <div className="space-y-5 sm:space-y-6 text-base sm:text-xl text-white/70 font-light leading-relaxed">
               <p>
                 Results-driven <span className="text-white font-medium">Web &amp; Mobile Application Developer and Engineer</span> with 4+ years of professional experience building scalable, high-performance applications.
               </p>

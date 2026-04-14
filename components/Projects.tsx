@@ -260,7 +260,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
 const Projects = () => {
   return (
-    <section id="projects" className="py-24 px-12 border-t border-border">
+    <section id="projects" className="py-16 sm:py-24 px-5 sm:px-12 border-t border-border">
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

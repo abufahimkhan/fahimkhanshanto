@@ -20,7 +20,7 @@ export default function Home() {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col lg:flex-row">
+      <div className="hidden lg:flex flex-1 flex-col lg:flex-row">
         <div className="flex-1 border-r border-border">
           <Navbar />
           <div className="pt-20">
@@ -38,18 +38,22 @@ export default function Home() {
         </aside>
       </div>
 
-      {/* Mobile Layout Fallback (Components already responsive) */}
-      <div className="lg:hidden">
+      {/* Mobile Layout */}
+      <div className="lg:hidden flex flex-col">
         <Navbar />
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Contact />
+        <div className="pt-[65px]">
+          <Hero />
+          <About />
+          <div className="px-5 sm:px-8 py-12 space-y-12 border-t border-border">
+            <Skills />
+            <Experience />
+            <Contact />
+          </div>
+          <Projects />
+        </div>
       </div>
 
-      <footer className="lg:hidden py-12 border-t border-border text-center text-text-dim text-[10px] uppercase tracking-[0.4em]">
+      <footer className="lg:hidden py-10 border-t border-border text-center text-text-dim text-[10px] uppercase tracking-[0.4em]">
         © {new Date().getFullYear()} Abu Fahim Khan Shantanu.
       </footer>
     </main>
