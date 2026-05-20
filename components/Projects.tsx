@@ -10,17 +10,20 @@ import saleboticImg from '@/components/assets/salesbotics.png';
 import journeyImg from '@/components/assets/journey.png';
 import courseCreatorImg from '@/components/assets/course-creator.png';
 import dashboardImg from '@/components/assets/dashboard.png';
-import realtorImg from '@/components/assets/realtor.png';
-import azLlcImg from '@/components/assets/az-llc.png';
+import deploystechImg from '@/components/assets/deploysteh.png';
+import roamingBangladeshImg from '@/components/assets/roaming-bangladesh.png';
+import powerGymImg from '@/components/assets/power-gym.png';
+import medicalPlusImg from '@/components/assets/medical-plus.png';
+import svelteDatePickerImg from '@/components/assets/svelte-date-picker.png';
+import fastBasketImg from '@/components/assets/fast-basket.png';
 import techwoozyImg from '@/components/assets/techwoozy.png';
-import visateaImg from '@/components/assets/visatea.png';
 
 interface Project {
   title: string;
   company: string;
   description: string;
   tags: string[];
-  link: string;
+  link?: string;
   github?: string;
   image?: StaticImageData;
   isGithubCard?: boolean;
@@ -69,22 +72,6 @@ const projects: Project[] = [
     image: dashboardImg,
   },
   {
-    title: 'Shohid Realtor',
-    company: 'Real Estate',
-    description: 'Professional real estate website with property listings, contact forms, and responsive layout.',
-    tags: ['Next.js', 'Tailwind', 'TypeScript'],
-    link: 'https://www.shohidrealtor.com/',
-    image: realtorImg,
-  },
-  {
-    title: 'Az-LLC',
-    company: 'Business Website',
-    description: 'Corporate LLC business website with modern editorial design and dynamic content sections.',
-    tags: ['Next.js', 'Tailwind', 'Vercel'],
-    link: 'https://az-llc-eight.vercel.app/',
-    image: azLlcImg,
-  },
-  {
     title: 'Techwoozy',
     company: 'Tech Blog',
     description: 'Technology blog platform covering web development, software engineering, and modern tooling.',
@@ -93,12 +80,52 @@ const projects: Project[] = [
     image: techwoozyImg,
   },
   {
-    title: 'VisaTea',
-    company: 'Blog Platform',
-    description: 'Visa and travel information blog with categorised content, clean typography, and fast page loads.',
-    tags: ['Next.js', 'Blog', 'Vercel', 'SEO'],
-    link: 'https://visatea-blog.vercel.app/',
-    image: visateaImg,
+    title: 'Deploystech',
+    company: 'Agency Platform',
+    description: 'Landing and service platform for development and deployment solutions with focused lead funnels.',
+    tags: ['Next.js', 'Tailwind', 'UI/UX'],
+    link: 'https://deploystech.vercel.app/',
+    image: deploystechImg,
+  },
+  {
+    title: 'Roaming Bangladesh',
+    company: 'Travel Experience',
+    description: 'Travel-oriented web experience featuring destination storytelling, visuals, and mobile-first browsing.',
+    tags: ['Next.js', 'Tailwind', 'Responsive'],
+    link: 'https://roaming-bangladesh.vercel.app/',
+    image: roamingBangladeshImg,
+  },
+  {
+    title: 'Power Gym',
+    company: 'Fitness Website',
+    description: 'High-energy fitness website with class highlights, trainer showcases, and conversion-focused sections.',
+    tags: ['Next.js', 'Framer Motion', 'Tailwind'],
+    link: 'https://gym-gted.vercel.app/',
+    image: powerGymImg,
+  },
+  {
+    title: 'Medical-Plus',
+    company: 'Healthcare System',
+    description: 'Healthcare management interface designed for patient records, appointments, and operations visibility.',
+    tags: ['Next.js', 'TypeScript', 'Dashboard'],
+    link: 'https://medical-management-system-eight.vercel.app/',
+    image: medicalPlusImg,
+  },
+  {
+    title: 'Svelte Date Picker',
+    company: 'UI Component',
+    description: 'A refined date and scroll input picker component built for smooth interactions and reusable integration.',
+    tags: ['Svelte', 'Component', 'TypeScript'],
+    link: 'https://svelte-scroll-input-picker.vercel.app/',
+    image: svelteDatePickerImg,
+  },
+  {
+    title: 'Fast-Basket',
+    company: 'Ecommerce UI',
+    description: 'Modern ecommerce storefront concept with product discovery, clean catalog flows, and checkout direction.',
+    tags: ['Next.js', 'Ecommerce', 'Tailwind'],
+    link: 'https://fast-basket.vercel.app/',
+    image: fastBasketImg,
   },
   {
     title: 'GitHub',
@@ -212,9 +239,11 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
                 <Github size={18} />
               </a>
             )}
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-text-dim hover:text-accent transition-colors" aria-label="Visit project">
-              <VisitIcon project={project} size={18} />
-            </a>
+            {project.link && (
+              <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-text-dim hover:text-accent transition-colors" aria-label="Visit project">
+                <VisitIcon project={project} size={18} />
+              </a>
+            )}
           </div>
         </div>
         <p className="text-text-dim text-sm leading-relaxed mb-8 font-serif italic">
@@ -242,16 +271,18 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
               {project.title}
             </h3>
           </div>
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold border border-white/40 px-3 py-2 hover:border-accent hover:text-accent transition-colors"
-            aria-label="Visit project"
-          >
-            <VisitIcon project={project} size={14} />
-            Visit
-          </a>
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold border border-white/40 px-3 py-2 hover:border-accent hover:text-accent transition-colors"
+              aria-label="Visit project"
+            >
+              <VisitIcon project={project} size={14} />
+              Visit
+            </a>
+          )}
         </div>
       </div>
     </motion.div>
