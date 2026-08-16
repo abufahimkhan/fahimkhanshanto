@@ -5,13 +5,18 @@ import { Briefcase, Calendar } from 'lucide-react';
 const experiences = [
   {
     company: 'MagicMind.me (Remote)',
-    role: 'Web & Mobile Application Developer',
+    role: 'Web & Mobile and AI Application Developer',
     period: '2024 – PRESENT',
   },
   {
-    company: 'Bytenyx Limited (Hybrid)',
-    role: 'Frontend Developer',
-    period: '2023 – 2024',
+    company: 'Bytenyx Limited (Remote)',
+    role: 'Web & Mobile and AI Application Developer — Software Engineer (Full-time)',
+    period: 'Feb 2024 – Apr 2026 · 2 yrs 3 mos',
+  },
+  {
+    company: 'Dev Design Grow (Remote)',
+    role: 'Web & Mobile and AI Application Developer',
+    period: 'Aug 1, 2026 – PRESENT',
   }
 ];
 
