@@ -13,6 +13,7 @@ import roamingBangladeshImg from '@/components/assets/roaming-bangladesh.png';
 import powerGymImg from '@/components/assets/power-gym.png';
 import botLiteImg from '@/components/assets/botlite.png';
 import hmsImg from '@/components/assets/hms-web.png';
+import hmsDashboardImg from '@/components/assets/hms-dashboard.png';
 import svelteDatePickerImg from '@/components/assets/svelte-date-picker.png';
 import fastBasketImg from '@/components/assets/fast-basket.png';
 
@@ -73,6 +74,15 @@ const projects: Project[] = [
     link: 'https://hms.devdesigngrow.com/',
     github: 'https://github.com/Wameed-AlBarq/hms-',
     image: hmsImg,
+  },
+  {
+    title: 'HMS — Hospital Management Dashboard',
+    company: 'Dev Design Grow',
+    description: 'An operational dashboard for hospital administrators that brings together appointment statistics, monthly earnings, bed occupancy, appointment status, department performance, branch controls, and role-based management.',
+    tags: ['Web Application', 'Admin Dashboard', 'Analytics'],
+    link: 'http://127.0.0.1:8000/admin/login',
+    github: 'https://github.com/Wameed-AlBarq/hms-',
+    image: hmsDashboardImg,
   },
 
   // Personal / other projects

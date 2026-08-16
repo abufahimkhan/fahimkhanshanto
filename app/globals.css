@@ -370,18 +370,6 @@
       linear-gradient(145deg, rgb(15 20 19 / 0.96), rgb(5 7 7 / 0.98));
   }
 
-  @media (hover: none) {
-    .project-card .project-card-image {
-      transform: scale(1.06);
-      filter: blur(7px) brightness(0.58);
-    }
-
-    .project-card .project-card-overlay {
-      opacity: 1;
-      pointer-events: auto;
-    }
-  }
-
   @media (max-width: 1023px) {
     .hero-visual {
       min-height: 400px;
