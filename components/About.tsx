@@ -36,11 +36,13 @@ const About = () => {
               <p>
                 Results-driven <span className="text-white font-medium">Web &amp; Mobile Application Developer and Engineer</span> with 4+ years of professional experience building scalable, high-performance applications.
               </p>
+
               <p>
-                Proven expertise in <span className="text-accent font-medium">SvelteKit, React, Next.js, and Flutter</span> — including full ownership of a production SaaS platform: server-side architecture, authentication, real-time streaming, and CI/CD deployment.
+                Experienced in building web, mobile and AI-enabled applications — including integrating AI APIs for content generation and assisted workflows, backend services, authentication, data persistence, and CI/CD deployment. I deliver end-to-end solutions where AI augments user experiences or automates complex flows.
               </p>
+
               <p>
-                Adept at translating complex Figma designs into pixel-perfect, accessible UIs across web and mobile. Passionate about clean code, performance optimisation, and shipping products that delight users.
+                I work across the stack: from server-side architecture and backend services to polished web and mobile interfaces. I have intermediate system design experience, a strong focus on performance and reliability, and a practical approach to secure data flows.
               </p>
             </div>
 
@@ -48,8 +50,8 @@ const About = () => {
               {[
                 { icon: <Code2 size={16} />, label: 'Web Development' },
                 { icon: <Smartphone size={16} />, label: 'Mobile Apps' },
-                { icon: <Globe size={16} />, label: 'SaaS Platforms' },
-                { icon: <Zap size={16} />, label: 'Real-time Systems' },
+                { icon: <Globe size={16} />, label: 'AI Integration' },
+                { icon: <Zap size={16} />, label: 'Backend Services' },
               ].map(({ icon, label }) => (
                 <div key={label} className="flex items-center gap-2 text-xs text-text-dim border border-border px-3 py-2">
                   <span className="text-accent">{icon}</span>
