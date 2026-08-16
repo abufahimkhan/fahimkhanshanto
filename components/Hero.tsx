@@ -32,8 +32,8 @@ const Hero = () => {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-base sm:text-xl md:text-2xl text-text-dim max-w-md font-serif italic leading-relaxed"
           >
-            Frontend Architect specializing in high-performance SaaS applications,
-            real-time interfaces, and pixel-perfect design engineering.
+            Web, Mobile, and AI application developer specializing in high-performance SaaS applications,
+            real-time interfaces, and system architecture.
           </motion.p>
 
           <motion.div
