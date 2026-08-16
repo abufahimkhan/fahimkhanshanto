@@ -12,9 +12,8 @@ export default function Home() {
       {/* Left Rail - Desktop Only */}
       <aside className="hidden lg:flex w-20 flex-col items-center justify-between py-8 border-r border-border bg-black sticky top-0 h-screen z-50">
         <div className="w-8 h-8 border-2 border-accent flex items-center justify-center font-black text-xs">AFK</div>
-        <div className="flex flex-col items-center gap-6">
+        <div className="flex flex-col items-center">
           <div className="vertical-rl rotate-180 uppercase tracking-[0.3em] text-[10px] text-accent font-bold">Abu Fahim Khan Shantanu</div>
-          <div className="vertical-rl rotate-180 uppercase tracking-[0.3em] text-[10px] text-text-dim">Portfolio MMXXIV</div>
         </div>
         <div className="w-[2px] h-16 bg-accent"></div>
       </aside>
@@ -31,7 +30,7 @@ export default function Home() {
         </div>
 
         {/* Right Sidebar - Desktop Only */}
-        <aside className="hidden lg:flex w-[340px] flex-col gap-12 p-10 bg-[#0d0d0d] border-l border-border sticky top-0 h-screen overflow-y-auto z-40">
+        <aside className="invisible-scrollbar hidden lg:flex w-[340px] flex-col gap-12 p-10 bg-[#0d0d0d] border-l border-border sticky top-0 h-screen overflow-y-auto z-40">
           <Skills />
           <Experience />
           <Contact />

@@ -15,8 +15,8 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: 'Abu Fahim Khan | Frontend Architect',
-  description: 'Senior Frontend Developer specializing in high-performance web applications.',
+  title: 'Abu Fahim Khan | Web, Mobile & AI Application Developer',
+  description: 'Full-stack software engineer building scalable web, mobile, backend, and AI-enabled applications.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

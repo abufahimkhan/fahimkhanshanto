@@ -34,15 +34,15 @@ const About = () => {
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold mb-6 sm:mb-8">ABOUT ME</h2>
             <div className="space-y-5 sm:space-y-6 text-base sm:text-xl text-white/70 font-light leading-relaxed">
               <p>
-                Results-driven <span className="text-white font-medium">Web &amp; Mobile Application Developer and Engineer</span> with 4+ years of professional experience building scalable, high-performance applications.
+                Results-driven <span className="text-white font-medium">Web, Mobile &amp; AI Application Developer and Software Engineer</span> with 4+ years of professional experience building scalable, high-performance products.
               </p>
 
               <p>
-                Experienced in building web, mobile and AI-enabled applications — including integrating AI APIs for content generation and assisted workflows, backend services, authentication, data persistence, and CI/CD deployment. I deliver end-to-end solutions where AI augments user experiences or automates complex flows.
+                As a full-stack developer, I work across advanced web and mobile interfaces, backend architecture, API design, authentication, databases, realtime services, automated testing, and CI/CD deployment. I can take ownership of a product from system design through production delivery.
               </p>
 
               <p>
-                I work across the stack: from server-side architecture and backend services to polished web and mobile interfaces. I have intermediate system design experience, a strong focus on performance and reliability, and a practical approach to secure data flows.
+                I also integrate AI APIs for generation, assistants, and automated workflows, while translating complex Figma designs into accessible, polished experiences. My focus is clean code, secure data flows, performance, reliability, and products that genuinely help their users.
               </p>
             </div>
 

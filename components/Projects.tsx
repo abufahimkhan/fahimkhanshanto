@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ExternalLink, Github, Gitlab } from 'lucide-react';
 import Image, { StaticImageData } from 'next/image';
@@ -9,14 +8,13 @@ import magicImg from '@/components/assets/magic.png';
 import saleboticImg from '@/components/assets/salesbotics.png';
 import journeyImg from '@/components/assets/journey.png';
 import courseCreatorImg from '@/components/assets/course-creator.png';
-import dashboardImg from '@/components/assets/dashboard.png';
 import deploystechImg from '@/components/assets/deploysteh.png';
 import roamingBangladeshImg from '@/components/assets/roaming-bangladesh.png';
 import powerGymImg from '@/components/assets/power-gym.png';
-import medicalPlusImg from '@/components/assets/medical-plus.png';
+import botLiteImg from '@/components/assets/botlite.png';
+import hmsImg from '@/components/assets/hms-web.png';
 import svelteDatePickerImg from '@/components/assets/svelte-date-picker.png';
 import fastBasketImg from '@/components/assets/fast-basket.png';
-import techwoozyImg from '@/components/assets/techwoozy.png';
 
 interface Project {
   title: string;
@@ -37,7 +35,7 @@ const projects: Project[] = [
     title: 'MagicMind.me',
     company: 'SaaS Platform',
     description: 'A course platform focused on realtime collaboration, streaming content generation, and AI-assisted authoring.',
-    tags: ['Web & Mobile', 'AI', 'Realtime', 'SaaS'],
+    tags: ['Web Application', 'Mobile Application', 'AI Application', 'SaaS'],
     link: 'https://magicmind.me',
     image: magicImg,
   },
@@ -45,7 +43,7 @@ const projects: Project[] = [
     title: 'Journey Creator',
     company: 'MagicMind App',
     description: 'Interactive learning journey creation tool used to design structured educational paths with collaborative editing.',
-    tags: ['Web & Mobile', 'AI', 'Collaboration'],
+    tags: ['Web Application', 'AI Application', 'Collaboration'],
     link: 'https://apps.magicmind.me/journey-creator-web-v3/',
     image: journeyImg,
   },
@@ -53,37 +51,28 @@ const projects: Project[] = [
     title: 'Course Creator',
     company: 'MagicMind App',
     description: 'AI-powered course creation platform with collaborative editing and realtime content generation.',
-    tags: ['AI', 'Realtime', 'Authoring'],
+    tags: ['Web Application', 'AI Application', 'Realtime'],
     link: 'https://apps.magicmind.me/course-creator/',
     image: courseCreatorImg,
   },
-  {
-    title: 'Dashboard',
-    company: 'MagicMind App',
-    description: 'Central analytics and management dashboard for the MagicMind platform ecosystem.',
-    tags: ['Web & Mobile', 'Analytics', 'Realtime'],
-    link: 'https://apps.magicmind.me/dashboard/',
-    image: dashboardImg,
-  },
-
   // Dev Design Grow projects (keep near top)
   {
-    title: 'BotLite',
+    title: 'Bot Lite',
     company: 'Dev Design Grow',
-    description: 'Web-based admin console for managing chatbot knowledge, testing routing, and reviewing backend health for AI chatbots.',
-    tags: ['Web & Mobile', 'AI', 'Admin'],
+    description: 'A web-based admin console for managing chatbot knowledge, testing routing behaviour, reviewing backend health, and preparing conversation and handoff workflows.',
+    tags: ['Web Application', 'AI Application', 'Admin Console'],
     link: 'http://3.70.226.136/',
     github: 'https://github.com/Wameed-AlBarq/botline',
-    image: techwoozyImg,
+    image: botLiteImg,
   },
   {
     title: 'HMS — Hospital Management System',
     company: 'Dev Design Grow',
-    description: 'Outpatient & clinic management with appointments, prescriptions, invoices, queueing, staff, rooms/beds, branches and early GCC adapters. Includes enterprise tenancy and audit screens.',
-    tags: ['Web & Mobile', 'Healthcare', 'Enterprise'],
+    description: 'A full-stack outpatient and clinic management platform covering patient registration, appointments, prescriptions, invoices, queues, staff, rooms and beds, branches, CMS, audit screens, and early GCC integration adapters.',
+    tags: ['Web Application', 'Full-Stack', 'Healthcare'],
     link: 'https://hms.devdesigngrow.com/',
     github: 'https://github.com/Wameed-AlBarq/hms-',
-    image: medicalPlusImg || dashboardImg,
+    image: hmsImg,
   },
 
   // Personal / other projects
@@ -92,7 +81,7 @@ const projects: Project[] = [
     company: 'Personal Project',
     description:
       'FAST BASKET is a full-stack e-commerce MVP with a responsive Next.js storefront, an asynchronous FastAPI service, PostgreSQL persistence, JWT authentication, inventory-aware Cash on Delivery checkout, administrator tooling, local file uploads, automated tests, and Docker-first development.',
-    tags: ['Next.js', 'FastAPI', 'PostgreSQL', 'AI'],
+    tags: ['Web Application', 'Full-Stack', 'Next.js', 'FastAPI'],
     link: 'https://fast-basket.com/',
     github: 'https://github.com/abufahimkhan/fast-basket',
     image: fastBasketImg,
@@ -160,12 +149,6 @@ interface ProjectCardProps {
   index: number;
 }
 
-const CardTitleIcon = ({ project }: { project: Project }) => {
-  if (project.isGithubCard) return <Github size={20} className="text-text-dim" />;
-  if (project.isGitlabCard) return <Gitlab size={20} className="text-orange-500" />;
-  return null;
-};
-
 const HoverTitleIcon = ({ project }: { project: Project }) => {
   if (project.isGithubCard) return <Github size={24} className="text-white" />;
   if (project.isGitlabCard) return <Gitlab size={24} className="text-orange-400" />;
@@ -179,99 +162,95 @@ const VisitIcon = ({ project, size }: { project: Project; size: number }) => {
 };
 
 const ProjectCard = ({ project, index }: ProjectCardProps) => {
-  const [isHovered, setIsHovered] = useState(false);
   const isSpecial = project.isGithubCard || project.isGitlabCard;
   const specialBg = project.isGitlabCard ? 'bg-orange-500/10' : 'bg-white/5';
 
   return (
-    <motion.div
+    <motion.article
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1 }}
-      className="editorial-card overflow-hidden min-h-[220px] flex flex-col justify-end cursor-pointer"
+      className={`project-card editorial-card group overflow-hidden min-h-[420px] sm:min-h-[360px] flex flex-col justify-end focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset ${isSpecial ? 'project-card--static' : ''}`}
       style={project.image ? { background: 'transparent' } : undefined}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      tabIndex={0}
+      aria-label={`${project.title} project details`}
     >
-      {/* Background image */}
       {project.image && (
         <div className="absolute inset-0 z-0">
           <div className="relative w-full h-full overflow-hidden">
             <Image
-              src={project.image as any}
-              alt=""
+              src={project.image}
+              alt={`${project.title} project preview`}
               fill
-              className="object-cover"
-              style={{
-                transform: isHovered ? 'scale(1.03)' : 'scale(1)',
-                filter: 'blur(0px)',
-                opacity: 1,
-                transition: 'transform 700ms ease, filter 700ms ease, opacity 700ms ease',
-              }}
-              aria-hidden="true"
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="project-card-image object-cover object-top"
             />
           </div>
-          <div
-            className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 to-black/30"
-            style={{ opacity: isHovered ? 0.35 : 0.25, transition: 'opacity 600ms ease' }}
-          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/5 to-black/30" />
         </div>
       )}
 
-      {/* GitHub / GitLab card background */}
       {isSpecial && (
         <div className="absolute inset-0 z-0">
           <div className={`absolute inset-0 ${specialBg}`} />
+          <div className="absolute inset-0 flex items-center justify-center opacity-25" aria-hidden="true">
+            {project.isGithubCard ? <Github size={88} /> : <Gitlab size={88} className="text-orange-400" />}
+          </div>
         </div>
       )}
 
-      {/* Default content — hidden by default, we show text only on hover */}
-      <div
-        className="relative z-10"
-        style={{ opacity: 0, transition: 'opacity 400ms ease', pointerEvents: 'none' }}
-      >
-        {/* left intentionally blank: description and tags are shown only in hover overlay */}
-      </div>
-
-      {/* Hover overlay — show full text + visit link on hover */}
-      <div
-        className="absolute inset-0 z-20 flex flex-col justify-end p-6"
-        style={{ opacity: isHovered ? 1 : 0, transition: 'opacity 250ms ease', pointerEvents: isHovered ? 'auto' : 'none' }}
-      >
-        <div className="flex justify-between items-end">
-          <div>
+      <div className="project-card-overlay absolute inset-0 z-20 flex flex-col justify-end p-5 sm:p-6">
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-end">
+            <div>
             <p className="text-[10px] uppercase tracking-widest text-accent mb-1 font-bold">{project.company}</p>
-            <h3 className="text-3xl font-sans font-extrabold drop-shadow-lg flex items-center gap-2">
-              <HoverTitleIcon project={project} />
-              {project.title}
-            </h3>
+              <h3 className="text-2xl sm:text-3xl font-sans font-extrabold drop-shadow-lg flex items-center gap-2 normal-case">
+                <HoverTitleIcon project={project} />
+                {project.title}
+              </h3>
+            </div>
+
+            <div className="flex flex-wrap gap-2 shrink-0">
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold border border-white/50 bg-black/40 px-3 py-2 hover:border-accent hover:text-accent transition-colors"
+                  aria-label={`View ${project.title} source code on GitHub`}
+                >
+                  <Github size={14} />
+                  GitHub
+                </a>
+              )}
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold border border-white/50 bg-black/40 px-3 py-2 hover:border-accent hover:text-accent transition-colors"
+                  aria-label={`Visit ${project.title}`}
+                >
+                  <VisitIcon project={project} size={14} />
+                  {isSpecial ? project.title : 'Website'}
+                </a>
+              )}
+            </div>
           </div>
-          {project.link && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold border border-white/40 px-3 py-2 hover:border-accent hover:text-accent transition-colors"
-              aria-label="Visit project"
-            >
-              <VisitIcon project={project} size={14} />
-              Visit
-            </a>
-          )}
-        </div>
 
-        <p className="text-text-dim text-sm leading-relaxed my-4 font-serif italic">{project.description}</p>
+          <p className="text-white/90 text-[13px] sm:text-sm leading-relaxed font-serif italic drop-shadow-md">{project.description}</p>
 
-        <div className="flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span key={tag} className="text-[9px] uppercase tracking-wider px-2 py-1 bg-black/30 border border-border">
-              {tag}
-            </span>
-          ))}
+          <div className="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span key={tag} className="text-[9px] uppercase tracking-wider px-2 py-1 bg-black/55 border border-white/20">
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 };
 

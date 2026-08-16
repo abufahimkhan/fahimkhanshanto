@@ -4,20 +4,24 @@ import { Briefcase, Calendar } from 'lucide-react';
 
 const experiences = [
   {
-    company: 'MagicMind.me (Remote)',
-    role: 'Web & Mobile and AI Application Developer',
+    company: 'MagicMind.me',
+    location: 'Remote',
+    role: 'Web, Mobile & AI Application Developer',
     period: '2024 – PRESENT',
   },
   {
-    company: 'Bytenyx Limited (Remote)',
-    role: 'Web & Mobile and AI Application Developer — Software Engineer (Full-time)',
-    period: 'Feb 2024 – Apr 2026 · 2 yrs 3 mos',
+    company: 'Dev Design Grow',
+    location: 'Remote',
+    role: 'Web, Mobile & AI Application Developer',
+    period: 'Aug 1, 2026 – PRESENT',
   },
   {
-    company: 'Dev Design Grow (Remote)',
-    role: 'Web & Mobile and AI Application Developer',
-    period: 'Aug 1, 2026 – PRESENT',
-  }
+    company: 'Bytenyx Limited',
+    location: 'Remote',
+    role: 'Software Engineer',
+    employmentType: 'Full-time · Web, Mobile & AI Application Development',
+    period: 'Feb 2024 – Apr 2026 · 2 yrs 3 mos',
+  },
 ];
 
 const Experience = () => {
@@ -35,7 +39,8 @@ const Experience = () => {
               {exp.period}
             </p>
             <h4 className="text-sm font-bold mb-1">{exp.role}</h4>
-            <p className="text-xs text-text-dim">{exp.company}</p>
+            <p className="text-xs text-white/70">{exp.company} · {exp.location}</p>
+            {exp.employmentType && <p className="text-[10px] text-text-dim mt-1 leading-relaxed">{exp.employmentType}</p>}
           </div>
         ))}
       </div>
