@@ -25,41 +25,35 @@ interface Project {
   tags: string[];
   link?: string;
   github?: string;
-  image?: StaticImageData;
+  image?: string | StaticImageData;
   isGithubCard?: boolean;
   isGitlabCard?: boolean;
 }
 
+// Ordering: keep MagicMind projects at top, then Dev Design Grow projects, then personal projects
 const projects: Project[] = [
+  // MagicMind projects (keep at top)
   {
     title: 'MagicMind.me',
     company: 'SaaS Platform',
-    description: 'A SvelteKit SaaS for course creators with real-time SSE streaming and collaborative Tiptap editors.',
-    tags: ['SvelteKit', 'Firebase', 'SSE', 'Tiptap'],
+    description: 'A course platform focused on realtime collaboration, streaming content generation, and AI-assisted authoring.',
+    tags: ['Web & Mobile', 'AI', 'Realtime', 'SaaS'],
     link: 'https://magicmind.me',
     image: magicImg,
   },
   {
-    title: 'Salesbotics',
-    company: 'eCommerce Engine',
-    description: 'Enterprise-scale eCommerce engine built with React, GraphQL, and a custom Tailwind design system.',
-    tags: ['React', 'GraphQL', 'Tailwind', 'Django'],
-    link: 'https://salesbotics.io/',
-    image: saleboticImg,
-  },
-  {
     title: 'Journey Creator',
     company: 'MagicMind App',
-    description: 'Interactive web-based learning journey creation tool for structured educational path design and management.',
-    tags: ['SvelteKit', 'TypeScript', 'Firebase', 'UX'],
+    description: 'Interactive learning journey creation tool used to design structured educational paths with collaborative editing.',
+    tags: ['Web & Mobile', 'AI', 'Collaboration'],
     link: 'https://apps.magicmind.me/journey-creator-web-v3/',
     image: journeyImg,
   },
   {
     title: 'Course Creator',
     company: 'MagicMind App',
-    description: 'AI-powered course creation platform with collaborative editing, real-time content generation via SSE.',
-    tags: ['SvelteKit', 'AI', 'SSE', 'Tiptap'],
+    description: 'AI-powered course creation platform with collaborative editing and realtime content generation.',
+    tags: ['AI', 'Realtime', 'Authoring'],
     link: 'https://apps.magicmind.me/course-creator/',
     image: courseCreatorImg,
   },
@@ -67,23 +61,55 @@ const projects: Project[] = [
     title: 'Dashboard',
     company: 'MagicMind App',
     description: 'Central analytics and management dashboard for the MagicMind platform ecosystem.',
-    tags: ['SvelteKit', 'TypeScript', 'Charts', 'Firebase'],
+    tags: ['Web & Mobile', 'Analytics', 'Realtime'],
     link: 'https://apps.magicmind.me/dashboard/',
     image: dashboardImg,
   },
+
+  // Dev Design Grow projects (keep near top)
   {
-    title: 'Techwoozy',
-    company: 'Tech Blog',
-    description: 'Technology blog platform covering web development, software engineering, and modern tooling.',
-    tags: ['Next.js', 'Markdown', 'SEO', 'Vercel'],
-    link: 'https://techwoozy.vercel.app/',
+    title: 'BotLite',
+    company: 'Dev Design Grow',
+    description: 'Web-based admin console for managing chatbot knowledge, testing routing, and reviewing backend health for AI chatbots.',
+    tags: ['Web & Mobile', 'AI', 'Admin'],
+    link: 'http://3.70.226.136/',
+    github: 'https://github.com/Wameed-AlBarq/botline',
     image: techwoozyImg,
+  },
+  {
+    title: 'HMS — Hospital Management System',
+    company: 'Dev Design Grow',
+    description: 'Outpatient & clinic management with appointments, prescriptions, invoices, queueing, staff, rooms/beds, branches and early GCC adapters. Includes enterprise tenancy and audit screens.',
+    tags: ['Web & Mobile', 'Healthcare', 'Enterprise'],
+    link: 'https://hms.devdesigngrow.com/',
+    github: 'https://github.com/Wameed-AlBarq/hms-',
+    image: medicalPlusImg || dashboardImg,
+  },
+
+  // Personal / other projects
+  {
+    title: 'Fast Basket',
+    company: 'Personal Project',
+    description:
+      'FAST BASKET is a full-stack e-commerce MVP with a responsive Next.js storefront, an asynchronous FastAPI service, PostgreSQL persistence, JWT authentication, inventory-aware Cash on Delivery checkout, administrator tooling, local file uploads, automated tests, and Docker-first development.',
+    tags: ['Next.js', 'FastAPI', 'PostgreSQL', 'AI'],
+    link: 'https://fast-basket.com/',
+    github: 'https://github.com/abufahimkhan/fast-basket',
+    image: fastBasketImg,
+  },
+  {
+    title: 'Salesbotics',
+    company: 'eCommerce Engine',
+    description: 'Enterprise-scale eCommerce engine built with React, GraphQL, and a custom Tailwind design system.',
+    tags: ['React', 'GraphQL', 'Ecommerce'],
+    link: 'https://salesbotics.io/',
+    image: saleboticImg,
   },
   {
     title: 'Deploystech',
     company: 'Agency Platform',
     description: 'Landing and service platform for development and deployment solutions with focused lead funnels.',
-    tags: ['Next.js', 'Tailwind', 'UI/UX'],
+    tags: ['UI/UX', 'Landing'],
     link: 'https://deploystech.vercel.app/',
     image: deploystechImg,
   },
@@ -91,7 +117,7 @@ const projects: Project[] = [
     title: 'Roaming Bangladesh',
     company: 'Travel Experience',
     description: 'Travel-oriented web experience featuring destination storytelling, visuals, and mobile-first browsing.',
-    tags: ['Next.js', 'Tailwind', 'Responsive'],
+    tags: ['Responsive', 'Storytelling'],
     link: 'https://roaming-bangladesh.vercel.app/',
     image: roamingBangladeshImg,
   },
@@ -99,33 +125,17 @@ const projects: Project[] = [
     title: 'Power Gym',
     company: 'Fitness Website',
     description: 'High-energy fitness website with class highlights, trainer showcases, and conversion-focused sections.',
-    tags: ['Next.js', 'Framer Motion', 'Tailwind'],
+    tags: ['Conversion', 'UI'],
     link: 'https://gym-gted.vercel.app/',
     image: powerGymImg,
-  },
-  {
-    title: 'Medical-Plus',
-    company: 'Healthcare System',
-    description: 'Healthcare management interface designed for patient records, appointments, and operations visibility.',
-    tags: ['Next.js', 'TypeScript', 'Dashboard'],
-    link: 'https://medical-management-system-eight.vercel.app/',
-    image: medicalPlusImg,
   },
   {
     title: 'Svelte Date Picker',
     company: 'UI Component',
     description: 'A refined date and scroll input picker component built for smooth interactions and reusable integration.',
-    tags: ['Svelte', 'Component', 'TypeScript'],
+    tags: ['Component', 'TypeScript'],
     link: 'https://svelte-scroll-input-picker.vercel.app/',
     image: svelteDatePickerImg,
-  },
-  {
-    title: 'Fast-Basket',
-    company: 'Ecommerce UI',
-    description: 'Modern ecommerce storefront concept with product discovery, clean catalog flows, and checkout direction.',
-    tags: ['Next.js', 'Ecommerce', 'Tailwind'],
-    link: 'https://fast-basket.vercel.app/',
-    image: fastBasketImg,
   },
   {
     title: 'GitHub',
@@ -189,26 +199,22 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
         <div className="absolute inset-0 z-0">
           <div className="relative w-full h-full overflow-hidden">
             <Image
-              src={project.image}
+              src={project.image as any}
               alt=""
               fill
               className="object-cover"
               style={{
-                transform: isHovered ? 'scale(1)' : 'scale(1.1)',
-                filter: isHovered ? 'blur(0px)' : 'blur(10px)',
-                opacity: isHovered ? 1 : 0.65,
+                transform: isHovered ? 'scale(1.03)' : 'scale(1)',
+                filter: 'blur(0px)',
+                opacity: 1,
                 transition: 'transform 700ms ease, filter 700ms ease, opacity 700ms ease',
               }}
               aria-hidden="true"
             />
           </div>
           <div
-            className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/55 to-black/80"
-            style={{ opacity: isHovered ? 0 : 1, transition: 'opacity 600ms ease' }}
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"
-            style={{ opacity: isHovered ? 1 : 0, transition: 'opacity 600ms ease' }}
+            className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 to-black/30"
+            style={{ opacity: isHovered ? 0.35 : 0.25, transition: 'opacity 600ms ease' }}
           />
         </div>
       )}
@@ -220,48 +226,18 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
         </div>
       )}
 
-      {/* Default content — fades out on hover */}
+      {/* Default content — hidden by default, we show text only on hover */}
       <div
         className="relative z-10"
-        style={{ opacity: isHovered ? 0 : 1, transition: 'opacity 400ms ease', pointerEvents: isHovered ? 'none' : 'auto' }}
+        style={{ opacity: 0, transition: 'opacity 400ms ease', pointerEvents: 'none' }}
       >
-        <div className="flex justify-between items-start mb-6">
-          <div>
-            <p className="text-[10px] uppercase tracking-widest text-accent mb-1 font-bold">{project.company}</p>
-            <h3 className="text-2xl font-sans font-bold flex items-center gap-2">
-              <CardTitleIcon project={project} />
-              {project.title}
-            </h3>
-          </div>
-          <div className="flex gap-3">
-            {project.github && (
-              <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-text-dim hover:text-accent transition-colors" aria-label="GitHub repo">
-                <Github size={18} />
-              </a>
-            )}
-            {project.link && (
-              <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-text-dim hover:text-accent transition-colors" aria-label="Visit project">
-                <VisitIcon project={project} size={18} />
-              </a>
-            )}
-          </div>
-        </div>
-        <p className="text-text-dim text-sm leading-relaxed mb-8 font-serif italic">
-          {project.description}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span key={tag} className="text-[9px] uppercase tracking-wider px-2 py-1 bg-black/30 border border-border">
-              {tag}
-            </span>
-          ))}
-        </div>
+        {/* left intentionally blank: description and tags are shown only in hover overlay */}
       </div>
 
-      {/* Hover overlay — only title + visit link */}
+      {/* Hover overlay — show full text + visit link on hover */}
       <div
         className="absolute inset-0 z-20 flex flex-col justify-end p-6"
-        style={{ opacity: isHovered ? 1 : 0, transition: 'opacity 400ms ease', pointerEvents: isHovered ? 'auto' : 'none' }}
+        style={{ opacity: isHovered ? 1 : 0, transition: 'opacity 250ms ease', pointerEvents: isHovered ? 'auto' : 'none' }}
       >
         <div className="flex justify-between items-end">
           <div>
@@ -283,6 +259,16 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
               Visit
             </a>
           )}
+        </div>
+
+        <p className="text-text-dim text-sm leading-relaxed my-4 font-serif italic">{project.description}</p>
+
+        <div className="flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <span key={tag} className="text-[9px] uppercase tracking-wider px-2 py-1 bg-black/30 border border-border">
+              {tag}
+            </span>
+          ))}
         </div>
       </div>
     </motion.div>
