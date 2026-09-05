@@ -387,6 +387,22 @@
 
     .code-satellite-right { right: 2%; }
     .code-satellite-left { left: 0; bottom: 13%; }
+
+    /* Mobile: show overlay by default and increase card height for better image visibility */
+    .project-card {
+      min-height: 280px !important;
+    }
+
+    .project-card-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .project-card:hover .project-card-image,
+    .project-card:focus-within .project-card-image {
+      transform: scale(1);
+      filter: blur(0) brightness(1);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
